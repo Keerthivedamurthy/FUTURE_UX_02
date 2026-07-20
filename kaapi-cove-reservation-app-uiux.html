@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaapi Cove — Reservation App UI/UX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --espresso:#2B1D14;
+    --roast:#6B4226;
+    --cream:#F7F1E7;
+    --cream-2:#EFE4D2;
+    --brass:#B98B2E;
+    --sage:#6E8F6B;
+    --white:#FFFFFF;
+    --body:#7A6C5D;
+    --line:#E3D6C2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Manrope',sans-serif;
+    background:#EDE6D9;
+    color:var(--espresso);
+  }
+  h1,h2,h3{font-family:'Newsreader',serif;color:var(--espresso);}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .poster{max-width:1400px;margin:0 auto;padding:56px 40px 90px;}
+
+  .masthead{text-align:center;margin-bottom:14px;}
+  .masthead .tag{
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--brass);margin-bottom:14px;
+  }
+  .masthead h1{font-size:44px;font-weight:600;letter-spacing:-.01em;}
+  .masthead h1 span{color:var(--roast);font-style:italic;}
+  .masthead p{color:var(--body);font-size:15px;margin-top:12px;max-width:560px;margin-inline:auto;}
+  .client-strip{
+    display:flex;justify-content:center;gap:36px;margin-top:26px;padding-top:22px;
+    border-top:1px solid var(--line);max-width:640px;margin-inline:auto;
+  }
+  .client-strip div{text-align:center;}
+  .client-strip b{display:block;font-size:13px;color:var(--espresso);font-weight:700;}
+  .client-strip span{font-size:11.5px;color:var(--body);}
+
+  .screens{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px;
+    margin-top:64px;
+  }
+  .screen-block{display:flex;flex-direction:column;align-items:center;}
+  .step-label{display:flex;align-items:center;gap:8px;margin-bottom:14px;}
+  .step-num{
+    width:22px;height:22px;border-radius:50%;background:var(--espresso);color:var(--cream);
+    font-family:'JetBrains Mono',monospace;font-size:11px;display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .step-label b{font-size:13.5px;font-weight:700;}
+
+  .phone{
+    width:270px;height:560px;border-radius:32px;background:var(--espresso);
+    padding:9px;box-shadow:0 20px 40px -18px rgba(43,29,20,.45);
+  }
+  .screen{
+    width:100%;height:100%;border-radius:24px;background:var(--cream);
+    overflow:hidden;position:relative;display:flex;flex-direction:column;
+  }
+  .statusbar{
+    height:26px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 18px;font-size:10px;font-weight:700;color:var(--espresso);flex-shrink:0;
+  }
+  .content{flex:1;padding:0 16px 16px;overflow:hidden;display:flex;flex-direction:column;}
+  .caption{margin-top:12px;font-size:12px;color:var(--body);text-align:center;max-width:250px;}
+
+  .btn-primary{
+    background:var(--espresso);color:var(--cream);text-align:center;padding:11px;
+    border-radius:11px;font-size:12.5px;font-weight:700;
+  }
+  .btn-outline{
+    border:1.4px solid var(--espresso);color:var(--espresso);text-align:center;padding:10px;
+    border-radius:11px;font-size:12.5px;font-weight:700;
+  }
+  .field{
+    background:var(--white);border:1px solid var(--line);border-radius:10px;
+    padding:11px 12px;font-size:12px;color:var(--body);
+  }
+  .chip{
+    border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:11px;
+    font-weight:600;color:var(--roast);background:var(--white);
+  }
+  .chip.active{background:var(--espresso);color:var(--cream);border-color:var(--espresso);}
+  .row{display:flex;align-items:center;}
+  .between{justify-content:space-between;}
+
+  .s1{background:var(--espresso);align-items:center;justify-content:center;text-align:center;color:var(--cream);}
+  .s1 .mark{
+    width:60px;height:60px;border-radius:50%;background:var(--brass);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 18px;
+  }
+  .s1 h2{color:var(--cream);font-size:24px;margin-bottom:8px;}
+  .s1 p{font-size:12px;color:#D9C9AE;max-width:180px;margin:0 auto 26px;}
+  .dots{display:flex;gap:6px;justify-content:center;margin-bottom:26px;}
+  .dots span{width:6px;height:6px;border-radius:50%;background:#5C4A38;}
+  .dots span.on{background:var(--brass);width:18px;border-radius:4px;}
+  .s1 .btn-primary{background:var(--brass);color:var(--espresso);width:180px;}
+  .s1 .skip{font-size:11px;color:#B7A488;margin-top:14px;}
+
+  .s2 .content{padding-top:50px;}
+  .s2 h2{font-size:21px;margin-bottom:6px;}
+  .s2 p.sub{font-size:12px;color:var(--body);margin-bottom:26px;}
+  .s2 .label{font-size:10.5px;color:var(--body);margin-bottom:6px;font-weight:600;}
+  .s2 .divider{display:flex;align-items:center;gap:10px;margin:20px 0;font-size:10.5px;color:var(--body);}
+  .s2 .divider::before,.s2 .divider::after{content:'';flex:1;height:1px;background:var(--line);}
+  .social-row{display:flex;gap:10px;}
+  .social-btn{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-size:11px;font-weight:700;background:var(--white);}
+  .s2 .foot{margin-top:auto;text-align:center;font-size:11.5px;color:var(--body);padding-top:14px;}
+  .s2 .foot b{color:var(--roast);}
+
+  .s3 .content{padding-top:14px;}
+  .greet{margin-bottom:16px;}
+  .greet .hi{font-size:11px;color:var(--body);}
+  .greet .name{font-size:17px;font-weight:700;font-family:'Newsreader',serif;}
+  .bell{width:30px;height:30px;border-radius:50%;background:var(--white);border:1px solid var(--line);flex-shrink:0;}
+  .actions3{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+  .action-tile{background:var(--espresso);color:var(--cream);border-radius:14px;padding:14px;font-size:11.5px;font-weight:700;height:64px;display:flex;flex-direction:column;justify-content:space-between;}
+  .action-tile.alt{background:var(--brass);color:var(--espresso);}
+  .up-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:16px;}
+  .up-card .tag{font-size:9.5px;color:var(--sage);font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
+  .up-card .title{font-size:13px;font-weight:700;margin:4px 0 2px;}
+  .up-card .meta{font-size:10.5px;color:var(--body);}
+  .pop-title{font-size:11px;font-weight:700;color:var(--body);margin-bottom:10px;}
+  .menu-scroll{display:flex;gap:10px;overflow:hidden;}
+  .menu-chip{width:74px;flex-shrink:0;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:8px;}
+  .menu-chip .sw{width:100%;height:38px;border-radius:8px;background:var(--cream-2);margin-bottom:6px;}
+  .menu-chip .n{font-size:9.5px;font-weight:700;}
+  .menu-chip .p{font-size:9px;color:var(--body);}
+  .bottomnav{margin-top:auto;display:flex;justify-content:space-around;padding-top:12px;border-top:1px solid var(--line);}
+  .nav-item{font-size:9px;color:var(--body);text-align:center;}
+  .nav-item.active{color:var(--espresso);font-weight:700;}
+  .nav-dot{width:5px;height:5px;border-radius:50%;background:var(--espresso);margin:0 auto 4px;}
+
+  .s4 .content{padding-top:16px;}
+  .backrow{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-size:12px;font-weight:700;}
+  .s4 h2{font-size:19px;margin-bottom:18px;}
+  .field-block{margin-bottom:18px;}
+  .field-block .label{font-size:10.5px;color:var(--body);font-weight:700;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em;}
+  .stepper{display:flex;align-items:center;justify-content:space-between;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:10px 14px;}
+  .stepper .num{font-size:15px;font-weight:700;}
+  .stepper .btn-round{width:26px;height:26px;border-radius:50%;background:var(--cream-2);display:flex;align-items:center;justify-content:center;font-weight:700;}
+  .date-strip{display:flex;gap:8px;overflow:hidden;}
+  .date-pill{width:44px;flex-shrink:0;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;}
+  .date-pill.on{background:var(--espresso);border-color:var(--espresso);}
+  .date-pill .d{font-size:9px;color:var(--body);}
+  .date-pill.on .d{color:#C9B79A;}
+  .date-pill .n{font-size:13px;font-weight:700;}
+  .date-pill.on .n{color:var(--cream);}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .s4 .btn-primary{margin-top:auto;}
+
+  .s5 .content{padding-top:16px;}
+  .s5 h2{font-size:19px;margin-bottom:4px;}
+  .s5 .sub{font-size:11.5px;color:var(--body);margin-bottom:16px;}
+  .slot-group{margin-bottom:14px;}
+  .slot-group .gt{font-size:10.5px;font-weight:700;color:var(--roast);margin-bottom:8px;text-transform:uppercase;letter-spacing:.05em;}
+  .slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+  .slot{border:1px solid var(--line);border-radius:9px;padding:8px 4px;text-align:center;font-size:10.5px;font-weight:600;background:var(--white);color:var(--espresso);}
+  .slot.on{background:var(--espresso);color:var(--cream);border-color:var(--espresso);}
+  .slot.off{color:#C4B7A4;background:var(--cream-2);text-decoration:line-through;}
+  .sticky-recap{margin-top:auto;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .sticky-recap .t{font-size:11px;font-weight:700;}
+  .sticky-recap .s{font-size:9.5px;color:var(--body);}
+  .mini-btn{background:var(--espresso);color:var(--cream);border-radius:9px;padding:8px 14px;font-size:11px;font-weight:700;}
+
+  .s6 .content{padding-top:16px;}
+  .s6 h2{font-size:19px;margin-bottom:16px;}
+  .summary-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;}
+  .summary-row{display:flex;justify-content:space-between;font-size:11.5px;padding:6px 0;border-bottom:1px dashed var(--line);}
+  .summary-row:last-child{border-bottom:none;}
+  .summary-row .k{color:var(--body);}
+  .summary-row .v{font-weight:700;}
+  .textarea{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:11px;color:var(--body);height:52px;margin-bottom:14px;}
+  .policy{font-size:9.5px;color:var(--body);margin-top:10px;line-height:1.5;}
+  .s6 .btn-primary{margin-top:auto;}
+
+  .s7 .content{padding-top:20px;align-items:center;text-align:center;}
+  .stamp{width:56px;height:56px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+  .s7 h2{font-size:19px;margin-bottom:4px;}
+  .s7 .sub{font-size:11.5px;color:var(--body);margin-bottom:18px;}
+  .ticket{
+    width:100%;background:var(--white);border:1px solid var(--line);border-radius:14px;
+    padding:16px;position:relative;text-align:left;margin-bottom:14px;
+  }
+  .ticket::before,.ticket::after{
+    content:'';position:absolute;width:14px;height:14px;background:var(--cream);border-radius:50%;top:50%;transform:translateY(-50%);
+  }
+  .ticket::before{left:-7px;} .ticket::after{right:-7px;}
+  .ticket .perf{border-top:1px dashed var(--line);margin:10px 0;}
+  .ticket .tr{display:flex;justify-content:space-between;font-size:10.5px;padding:3px 0;}
+  .ticket .tr .k{color:var(--body);} .ticket .tr .v{font-weight:700;}
+  .conf-actions{display:flex;gap:8px;width:100%;}
+  .conf-actions .btn-outline,.conf-actions .btn-primary{flex:1;font-size:10.5px;padding:9px;}
+
+  .s8 .content{padding-top:16px;}
+  .s8 h2{font-size:19px;margin-bottom:14px;}
+  .tabs{display:flex;gap:6px;background:var(--cream-2);border-radius:10px;padding:4px;margin-bottom:16px;}
+  .tab{flex:1;text-align:center;font-size:11px;font-weight:700;padding:7px;border-radius:8px;color:var(--body);}
+  .tab.on{background:var(--white);color:var(--espresso);}
+  .res-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:12px;}
+  .res-card .tag{font-size:9px;font-weight:700;color:var(--sage);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+  .res-card .t{font-size:13px;font-weight:700;margin-bottom:2px;}
+  .res-card .m{font-size:10.5px;color:var(--body);margin-bottom:10px;}
+  .res-actions{display:flex;gap:8px;}
+  .res-actions span{flex:1;text-align:center;font-size:10px;font-weight:700;padding:7px;border-radius:8px;border:1px solid var(--line);}
+  .res-card.past{opacity:.75;}
+  .res-card.past .btn-outline{width:100%;font-size:10.5px;padding:8px;}
+
+  .rationale{margin-top:90px;}
+  .rationale-head{text-align:center;margin-bottom:44px;}
+  .rationale-head .tag{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--brass);margin-bottom:12px;}
+  .rationale-head h2{font-size:30px;}
+  .rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .rcard{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:26px 22px;}
+  .rcard .rnum{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brass);margin-bottom:12px;}
+  .rcard h3{font-size:16px;margin-bottom:10px;font-weight:600;}
+  .rcard p{font-size:12.5px;color:var(--body);line-height:1.65;}
+  .rcard ul{margin-top:10px;padding-left:16px;}
+  .rcard li{font-size:12px;color:var(--body);margin-bottom:5px;}
+
+  .footer-note{
+    text-align:center;margin-top:70px;padding-top:26px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--body);
+  }
+  .footer-note b{color:var(--espresso);}
+
+  @media(max-width:1100px){
+    .screens{grid-template-columns:repeat(2,1fr);}
+    .rgrid{grid-template-columns:repeat(2,1fr);}
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="masthead">
+    <div class="tag">UI/UX design task 2 · mobile app</div>
+    <h1>Reservation app for <span>Kaapi Cove</span></h1>
+    <p>An appointment-booking app for a specialty coffee house — reserving a table in three taps, built for a real local café.</p>
+    <div class="client-strip">
+      <div><b>Client</b><span>Kaapi Cove, Indiranagar, Bengaluru</span></div>
+      <div><b>Business type</b><span>Café · reservation-based</span></div>
+      <div><b>Platform</b><span>Mobile app, iOS/Android</span></div>
+    </div>
+  </div>
+
+  <div class="screens">
+
+    <div class="screen-block">
+      <div class="step-label"><span class="step-num">1</span><b>Onboarding</b></div>
+      <div class="phone"><div class="screen s1">
+        <div class="statusbar" style="color:#D9C9AE;"><span>9:41</span><span>●●●</span></div>
+        <div class="content">
+          <div class="mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2B1D14" stroke-width="2"><path d="M4 8h13a3 3 0 0 1 0 6h-1M4 8v7a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-7M4 8V6"/></svg></div>
+          <h2>Kaapi Cove</h2>
+          <p>Reserve your table in seconds, skip the queue.</p>
+          <div class="dots"><span></span><span class="on"></span><span></span></div>
+          <div class="btn-primary">Get started</div>
+          <div class="skip">Continue as guest</div>
+        </div>
+      </div></div>
+      <div class="caption">Sets tone and brand before asking for any input — zero friction on first launch.</div>
+    </div>
+
+    <div class="screen-block">
+      <div class="step-label"><span class="step-num">2</span><b>Login</b></div>
+      <div class="phone"><div class="screen s2">
+        <div class="statusbar"><span>9:41</span><span>●●●</span></div>
+        <div class="content">
+          <h2>Welcome back</h2>
+          <p class="sub">Log in with your phone number to manage reservations.</p>
+          <div class="field-block">
+            <div class="label">Mobile number</div>
+            <div class="field">+91 98xxxxxx12</div>
+          </div>
+          <div class="btn-primary">Send OTP</div>
+          <div class="divider">or continue with</div>
+          <div class="social-row">
+            <div class="social-btn">Google</div>
+            <div class="social-btn">Apple</div>
+          </div>
+          <div class="foot">New here? <b>Create account</b></div>
+        </div>
+      </div></div>
+      <div class="caption">OTP-only login — no passwords to remember, one of the biggest drop-off points removed.</div>
+    </div>
+
+    <div class="screen-block">
+      <div class="step-label"><span class="step-num">3</span><b>Home</b></div>
+      <div class="phone"><div class="screen s3">
+        <div class="statusbar"><span>9:41</span><span>●●●</span></div>
+        <div class="content">
+          <div class="row between greet">
+            <div><div class="hi">Good morning</div><div class="name">Meera</div></div>
+            <div class="bell"></div>
+          </div>
+          <div class="actions3">
+            <div class="action-tile">Reserve a table<span>→</span></div>
+            <div class="action-tile alt">Order ahead<span>→</span></div>
+          </div>
+          <div class="up-card">
+            <div class="tag">Upcoming</div>
+            <div class="title">Table for 2 · Window seat</div>
+            <div class="meta">Today, 5:30 PM</div>
+          </div>
+          <div class="pop-title">Popular this week</div>
+          <div class="menu-scroll">
+            <div class="menu-chip"><div class="sw"></div><div class="n">Filter kaapi</div><div class="p">₹140</div></div>
+            <div class="menu-chip"><div class="sw"></div><div class="n">Croissant</div><div class="p">₹180</div></div>
+            <div class="menu-chip"><div class="sw"></div><div class="n">Cold brew</div><div class="p">₹190</div></div>
+          </div>
+          <div class="bottomnav">
+            <div class="nav-item active"><div class="nav-dot"></div>Home</div>
+            <div class="nav-item">Bookings</div>
+            <div class="nav-item">Menu</div>
+            <div class="nav-item">Profile</div>
+          </div>
+        </div>
+      </div></div>
+      <div class="caption">Upcoming reservation surfaced immediately so returning users never have to search for it.</div>
+    </div>
+
+    <div class="screen-block">
+      <div class="step-label"><span class="step-num">4</span><b>Reservation setup</b></div>
+      <div class="phone"><div class="screen s4">
+        <div class="statusbar"><span>9:41</span><span>●●●</span></div>
+        <div class="content">
+          <div class="backrow"><span>←</span><span>Plan your visit</span></div>
+          <div class="field-block">
+            <div class="label">Party size</div>
+            <div class="stepper"><div class="btn-round">–</div><div class="num">4 guests</div><div class="btn-round">+</div></div>
+          </div>
+          <div class="field-block">
+            <div class="label">Date</div>
+            <div class="date-strip">
+              <div class="date-pill"><div class="d">Fri</div><div class="n">18</div></div>
+              <div class="date-pill on"><div class="d">Sat</div><div class="n">19</div></div>
+              <div class="date-pill"><div class="d">Sun</div><div class="n">20</div></div>
+              <div class="date-pill"><div class="d">Mon</div><div class="n">21</div></div>
+            </div>
+          </div>
+          <div class="field-block">
+            <div class="label">Seating preference</div>
+            <div class="chip-row">
+              <div class="chip">Indoor</div>
+              <div class="chip active">Window</div>
+              <div class="chip">Outdoor</div>
+              <div class="chip">Any</div>
+            </div>
+          </div>
+          <div class="btn-primary">Continue</div>
+        </div>
+      </div></div>
+      <div class="caption">Stepper and single-tap chips instead of dropdowns — every choice is reachable with one thumb.</div>
+    </div>
+
+    <div class="screen-block">
+      <div class="step-label"><span class="step-num">5</span><b>Time slot</b></div>
+      <div class="phone"><div class="screen s5">
+        <div class="statusbar"><span>9:41</span><span>●●●</span></div>
+        <div class="content">
+          <div class="backrow"><span>←</span><span>Choose a time</span></div>
+          <div class="sub">Saturday, 19 July · Table for 4</div>
+          <div class="slot-group">
+            <div class="gt">Afternoon</div>
+            <div class="slot-grid">
+              <div class="slot">1:00</div><div class="slot off">1:30</div><div class="slot">2:00</div>
+            </div>
+          </div>
+          <div class="slot-group">
+            <div class="gt">Evening</div>
+            <div class="slot-grid">
+              <div class="slot on">5:30</div><div class="slot">6:00</div><div class="slot off">6:30</div>
+              <div class="slot">7:00</div><div class="slot">7:30</div><div class="slot off">8:00</div>
+            </div>
+          </div>
+          <div class="sticky-recap">
+            <div><div class="t">5:30 PM</div><div class="s">Table for 4 · Window</div></div>
+            <div class="mini-btn">Next</div>
+          </div>
+        </div>
+      </div></div>
+      <div class="caption">Full slots shown as disabled, not hidden — sets honest expectations instead of a dead end later.</div>
+    </div>
+
+    <div class="screen-block">
+      <div class="step-label"><span class="step-num">6</span><b>Booking summary</b></div>
+      <div class="phone"><div class="screen s6">
+        <div class="statusbar"><span>9:41</span><span>●●●</span></div>
+        <div class="content">
+          <div class="backrow"><span>←</span><span>Review reservation</span></div>
+          <div class="summary-card">
+            <div class="summary-row"><span class="k">Party size</span><span class="v">4 guests</span></div>
+            <div class="summary-row"><span class="k">Date & time</span><span class="v">Sat 19, 5:30 PM</span></div>
+            <div class="summary-row"><span class="k">Seating</span><span class="v">Window</span></div>
+            <div class="summary-row"><span class="k">Table hold</span><span class="v">15 mins</span></div>
+          </div>
+          <div class="field-block">
+            <div class="label">Special request (optional)</div>
+            <div class="textarea">Window-side table if possible, celebrating a birthday.</div>
+          </div>
+          <div class="policy">Free cancellation up to 2 hours before your reservation.</div>
+          <div class="btn-primary">Confirm reservation</div>
+        </div>
+      </div></div>
+      <div class="caption">Everything reviewable in one screen before commit — no surprises, cancellation policy stated upfront.</div>
+    </div>
+
+    <div class="screen-block">
+      <div class="step-label"><span class="step-num">7</span><b>Confirmation</b></div>
+      <div class="phone"><div class="screen s7">
+        <div class="statusbar"><span>9:41</span><span>●●●</span></div>
+        <div class="content">
+          <div class="stamp"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F7F1E7" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg></div>
+          <h2>Table reserved!</h2>
+          <div class="sub">A confirmation has been sent by SMS.</div>
+          <div class="ticket">
+            <div class="tr"><span class="k">Guest</span><span class="v">Meera Nair</span></div>
+            <div class="tr"><span class="k">Party</span><span class="v">4 guests</span></div>
+            <div class="perf"></div>
+            <div class="tr"><span class="k">Date</span><span class="v">Sat, 19 July</span></div>
+            <div class="tr"><span class="k">Time</span><span class="v">5:30 PM</span></div>
+            <div class="tr"><span class="k">Table</span><span class="v">Window · #12</span></div>
+          </div>
+          <div class="conf-actions">
+            <div class="btn-outline">Directions</div>
+            <div class="btn-primary">Add to calendar</div>
+          </div>
+        </div>
+      </div></div>
+      <div class="caption">Ticket-stub visual gives the confirmation a keepsake feel and doubles as a scannable check-in card.</div>
+    </div>
+
+    <div class="screen-block">
+      <div class="step-label"><span class="step-num">8</span><b>My reservations</b></div>
+      <div class="phone"><div class="screen s8">
+        <div class="statusbar"><span>9:41</span><span>●●●</span></div>
+        <div class="content">
+          <h2>My reservations</h2>
+          <div class="tabs">
+            <div class="tab on">Upcoming</div>
+            <div class="tab">Past</div>
+          </div>
+          <div class="res-card">
+            <div class="tag">Confirmed</div>
+            <div class="t">Table for 4 · Window</div>
+            <div class="m">Sat 19 July, 5:30 PM</div>
+            <div class="res-actions"><span>Reschedule</span><span>Cancel</span></div>
+          </div>
+          <div class="res-card past">
+            <div class="tag" style="color:var(--body);">Completed</div>
+            <div class="t">Table for 2</div>
+            <div class="m">2 July, 8:00 PM</div>
+            <div class="btn-outline">Reserve again</div>
+          </div>
+        </div>
+      </div></div>
+      <div class="caption">Bonus screen — reschedule and cancel handled in-place, and repeat visits are one tap away.</div>
+    </div>
+
+  </div>
+
+  <div class="rationale">
+    <div class="rationale-head">
+      <div class="tag">Design rationale</div>
+      <h2>Why the flow is built this way</h2>
+    </div>
+    <div class="rgrid">
+      <div class="rcard">
+        <div class="rnum">01 — Target users</div>
+        <h3>Regulars and first-time guests</h3>
+        <p>Two groups matter most: regulars who want their usual table without a phone call, and new visitors deciding where to go for a work meeting or catch-up. Both need speed and certainty over customization.</p>
+      </div>
+      <div class="rcard">
+        <div class="rnum">02 — Booking flow logic</div>
+        <h3>Party size before time</h3>
+        <p>Party size and seating are asked first because they filter what times are even available — asking for a time before knowing table requirements would send users backward when a slot turns out unsuitable.</p>
+      </div>
+      <div class="rcard">
+        <div class="rnum">03 — UX decisions</div>
+        <h3>Show constraints, don't hide them</h3>
+        <ul>
+          <li>Full time slots stay visible but disabled</li>
+          <li>15-minute table hold is stated, not assumed</li>
+          <li>Cancellation window shown before confirming</li>
+        </ul>
+      </div>
+      <div class="rcard">
+        <div class="rnum">04 — Impact</div>
+        <h3>Fewer calls, fewer no-shows</h3>
+        <p>Moving reservations out of phone calls and WhatsApp reduces staff interruptions during service hours, while calendar-add and SMS reminders cut down same-day no-shows — the two costs that hurt small cafés most.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    Designed for <b>Kaapi Cove, Indiranagar, Bengaluru</b> · Future Interns — UI/UX Design Task 2, 2026
+  </div>
+
+</div>
+</body>
+</html>
